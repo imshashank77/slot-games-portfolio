@@ -1,5 +1,7 @@
 # Slot Games Portfolio — PixiJS v8 + TypeScript
 
+**▶ Play it live: https://imshashank77.github.io/slot-games-portfolio/**
+
 Four slot mechanics built on one shared slot engine, with **PixiJS v8**, **TypeScript**, **GSAP** and **Vite**.
 All art is drawn in code, so there are no image assets to license.
 
