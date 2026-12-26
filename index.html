@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Slot Games Portfolio — PixiJS</title>
+  <style>
+    :root { --bg:#070914; --card:#121731; --line:#262d55; --text:#e8eaf6; --muted:#8a90ad; --gold:#ffcc33; }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font-family: system-ui, Segoe UI, sans-serif; }
+    #game { position: fixed; inset: 0; }
+    #hub { max-width: 1100px; margin: 0 auto; padding: 40px 20px 60px; }
+    header h1 { margin: 0; font-size: clamp(28px, 5vw, 44px); letter-spacing: 1px; }
+    header h1 span { color: var(--gold); }
+    header p { color: var(--muted); max-width: 720px; line-height: 1.5; }
+    .wallet { display: flex; gap: 12px; align-items: center; margin: 18px 0 30px; color: var(--muted); }
+    .wallet b { color: var(--text); font-size: 20px; }
+    .wallet button { background: var(--line); color: var(--text); border: 0; border-radius: 8px; padding: 8px 14px; cursor: pointer; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+    .card { display: block; text-decoration: none; color: inherit; background: var(--card); border: 1px solid var(--line);
+            border-radius: 16px; padding: 22px; transition: transform .15s, border-color .15s; }
+    .card:hover { transform: translateY(-4px); border-color: var(--gold); }
+    .card .tag { font-size: 12px; letter-spacing: 2px; color: var(--accent); font-weight: 700; }
+    .card h2 { margin: 6px 0 8px; font-size: 22px; }
+    .card p { color: var(--muted); font-size: 14px; line-height: 1.5; margin: 0 0 12px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chips span { font-size: 12px; background: #1c2246; border-radius: 99px; padding: 4px 10px; }
+    .tech { margin-top: 40px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
+    .tech h3 { margin-top: 0; }
+    .tech ul { columns: 2; color: var(--muted); line-height: 1.8; padding-left: 18px; margin: 0; }
+    @media (max-width: 640px) { .tech ul { columns: 1; } }
+  </style>
+</head>
+<body>
+  <div id="hub" hidden>
+    <header>
+      <h1>Slot Games <span>Portfolio</span></h1>
+      <p>Four slot mechanics built on one shared engine with PixiJS v8, TypeScript and GSAP.
+         Every outcome comes from a mock server. The client only animates what the server returns, like a real-money game.</p>
+    </header>
+    <div class="wallet">Demo balance: <b id="hub-balance">1000.00</b> credits <button id="reset">Reset to 1000</button></div>
+
+    <div class="grid">
+      <a class="card" href="#classic" style="--accent:#ff6bd6">
+        <div class="tag">VIDEO SLOT · 5×3</div>
+        <h2>Crystal Lines</h2>
+        <p>Classic 20-line video slot with reel strips, wild substitution, scatter anticipation and a free spins feature.</p>
+        <div class="chips"><span>20 paylines</span><span>Wilds</span><span>Free spins ×3</span><span>Retrigger</span><span>Slam stop</span><span>Anticipation</span></div>
+      </a>
+      <a class="card" href="#cascade" style="--accent:#b36bff">
+        <div class="tag">CLUSTER PAYS · 7×7</div>
+        <h2>Cosmic Clusters</h2>
+        <p>Cluster wins explode, symbols tumble down and refill. The multiplier grows with every cascade in a chain.</p>
+        <div class="chips"><span>Cluster pays</span><span>Cascades</span><span>Progressive multiplier</span><span>Flood fill</span></div>
+      </a>
+      <a class="card" href="#holdspin" style="--accent:#ffc93c">
+        <div class="tag">HOLD &amp; SPIN · 5×3</div>
+        <h2>Coin Vault</h2>
+        <p>Land 6+ coins to trigger Hold &amp; Spin. Coins lock, the empty cells respin, and each new coin resets the counter. Fill every cell for the Grand.</p>
+        <div class="chips"><span>Respin feature</span><span>4 jackpots</span><span>Per-cell reels</span><span>Collect sequence</span></div>
+      </a>
+      <a class="card" href="#wheel" style="--accent:#27ae60">
+        <div class="tag">BONUS GAME</div>
+        <h2>Fortune Wheel</h2>
+        <p>Weighted prize wheel. The server picks the segment, and the client calculates a rotation that lands on it with natural easing.</p>
+        <div class="chips"><span>Weighted RNG</span><span>Deterministic landing</span><span>Pointer physics</span></div>
+      </a>
+    </div>
+
+    <section class="tech">
+      <h3>Engineering highlights</h3>
+      <ul>
+        <li>Server-authoritative results (mock async API)</li>
+        <li>Math models kept separate from rendering</li>
+        <li>RTP simulator: <code>npm run sim</code></li>
+        <li>Seedable RNG for reproducible results</li>
+        <li>Reels that always land exactly on the result</li>
+        <li>Slam stop, turbo, autoplay, Space to spin</li>
+        <li>Big / Mega / Epic win celebrations</li>
+        <li>GPU particles, blur filter, masks</li>
+        <li>Responsive letterbox scaling</li>
+        <li>Lazy-loaded games (code splitting)</li>
+      </ul>
+    </section>
+  </div>
+
+  <div id="game" hidden></div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
